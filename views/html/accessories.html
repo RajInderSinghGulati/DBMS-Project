@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessories - Rent-Easy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-blue-600 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Accessories</h1>
+            <div class="space-x-4">
+                <a href="/secrets" class="hover:underline">Dashboard</a>
+                <a href="/logout" class="hover:underline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto mt-10 px-4">
+        <h2 class="text-4xl font-bold mb-6">Available Accessories</h2>
+        
+        <div id="accessories-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Accessories will be loaded here dynamically -->
+        </div>
+    </div>
+
+    <script>
+        // Fetch accessories from API
+        fetch('/api/accessories')
+            .then(res => res.json())
+            .then(accessories => {
+                const container = document.getElementById('accessories-container');
+                if (accessories.length === 0) {
+                    container.innerHTML = '<p class="text-center text-gray-600">No accessories available.</p>';
+                    return;
+                }
+                
+                accessories.forEach(acc => {
+                    const card = `
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold mb-2">${acc.accessory_name}</h3>
+                                <p class="text-gray-600 mb-4">${acc.description || 'No description'}</p>
+                                <div class="space-y-2 mb-4">
+                                    <p class="text-sm"><strong>Available:</strong> ${acc.quantity_available} units</p>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xl font-bold text-blue-600">₹${acc.price_per_day}/day</span>
+                                    <button onclick="bookAccessory(${acc.accessory_id})" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                                        Rent Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += card;
+                });
+            })
+            .catch(err => console.error('Error loading accessories:', err));
+
+        function bookAccessory(accessoryId) {
+            window.location.href = `/book-accessory?id=${accessoryId}`;
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - Rent-Easy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-blue-600 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Seller Dashboard</h1>
+            <div class="space-x-4">
+                <a href="/logout" class="hover:underline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto mt-10 px-4">
+        <h2 class="text-4xl font-bold mb-6">Welcome, Seller!</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <a href="/add-event" class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
+                <h3 class="text-2xl font-bold mb-4">List New Event</h3>
+                <p class="text-gray-600 mb-4">Add an event venue to rent</p>
+                <button class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                    Add Event →
+                </button>
+            </a>
+            
+            <a href="/add-accessory" class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
+                <h3 class="text-2xl font-bold mb-4">List New Accessory</h3>
+                <p class="text-gray-600 mb-4">Add equipment or accessories to rent</p>
+                <button class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                    Add Accessory →
+                </button>
+            </a>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-message" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4"></div>
+
+        <div class="bg-white p-6 rounded-lg shadow-lg">
+            <h3 class="text-2xl font-bold mb-4">Your Bookings</h3>
+            <p class="text-gray-600">Manage your rental bookings here</p>
+        </div>
+    </div>
+
+    <script>
+        // Check for success message in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const successMsg = urlParams.get('success');
+        if (successMsg) {
+            const msgDiv = document.getElementById('success-message');
+            msgDiv.textContent = successMsg;
+            msgDiv.classList.remove('hidden');
+            // Remove message after 5 seconds
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+    </div>
+
+    <footer class="bg-gray-800 text-white text-center p-4 mt-10">
+        <p>&copy; 2024 Rent-Easy. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+

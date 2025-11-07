@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - Rent-Easy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md text-center">
+        <div class="text-6xl mb-4">✅</div>
+        <h2 class="text-3xl font-bold mb-4 text-green-600">Booking Confirmed!</h2>
+        <p class="text-gray-600 mb-6">Your booking has been successfully created.</p>
+        
+        <div class="space-y-2 mb-6 text-left">
+            <p><strong>Booking ID:</strong> <span id="booking-id"></span></p>
+            <p><strong>Status:</strong> <span class="text-green-600 font-semibold">Confirmed</span></p>
+            <p><strong>Payment Status:</strong> <span class="text-yellow-600">Pending</span></p>
+        </div>
+        
+        <div class="space-x-4">
+            <a href="/secrets" class="inline-block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                View Dashboard
+            </a>
+            <a href="/events" class="inline-block bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition">
+                Continue Browsing
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookingId = urlParams.get('id');
+        if (bookingId) {
+            document.getElementById('booking-id').textContent = bookingId;
+        }
+    </script>
+</body>
+</html>
+
